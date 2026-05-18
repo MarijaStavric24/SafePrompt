@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeSubmit — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <span class="logo">SafeSubmit</span>
+      <span class="tagline">All processing is local. Nothing leaves your device.</span>
+    </div>
+  </header>
+  <div class="disclaimer-bar">
+    ⚠️ SafeSubmit cannot guarantee complete redaction. Automated detection makes mistakes. Always verify output before submitting.
+  </div>
+  <div class="layout">
+    <nav class="sidebar">
+      <button class="tab-btn active" data-tab="rules">Rule Library</button>
+      <button class="tab-btn" data-tab="learn-redacted">Learn from Redacted Doc</button>
+      <button class="tab-btn" data-tab="learn-pair">Learn from Before/After</button>
+      <button class="tab-btn" data-tab="sandbox">Sandbox</button>
+      <button class="tab-btn" data-tab="security">Why is this secure?</button>
+    </nav>
+    <main class="content" id="tab-content">
+      <!-- Populated by options.ts -->
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
