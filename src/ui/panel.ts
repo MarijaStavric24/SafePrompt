@@ -406,7 +406,7 @@ export class RedactionPanel {
       }
     });
 
-    // Threshold slider
+    // Threshold slider — update DOM in-place to avoid destroying the slider mid-drag
     panel.addEventListener("input", (e) => {
       const target = e.target as HTMLInputElement;
       if (target.dataset["action"] === "threshold") {
@@ -416,7 +416,10 @@ export class RedactionPanel {
             this.reviewStates.set(entity.id, true);
           }
         }
-        this.render();
+        const valEl = panel.querySelector<HTMLElement>(".sp-threshold-val");
+        if (valEl) valEl.textContent = `${Math.round(this.threshold * 100)}%`;
+        const previewEl = panel.querySelector<HTMLElement>(".sp-preview-text");
+        if (previewEl) previewEl.innerHTML = this.buildPreview();
       }
     });
 
